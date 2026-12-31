@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- The shop can show files, databases, backups, schedules, helpers and start values of a server. The panel answers with its own rights, limits and records, as the owner of the server; only questions from a fixed list are possible
+- The name for SFTP is only told to the owner of the server
+
 ## 1.0.1
 
 - The release has the file for `blx` too, and its page says how to install Bridge with it

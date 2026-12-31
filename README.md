@@ -9,7 +9,7 @@ This is the half for the panel. The other half is [Bridge for Paymenter](https:/
 ## What you get
 
 - **In the panel:** until when a server is paid, what it costs, and a button that leads to the open bill. A server that is not paid says so.
-- **In the shop:** the server on the page of its service, with address, load, start, stop, restart and the console.
+- **In the shop:** the server on the page of its service, with address, load, start, stop, restart and the console, and its files, databases, backups, schedules, helpers and start values.
 - **One sign-in.** From the shop into the panel and back, without a password in between.
 - **One page for you.** Which shop is connected, when it was last heard, and which servers belong to it.
 - **Seven languages:** English, Arabic (right to left), German, French, Spanish, Russian and Chinese.
@@ -59,6 +59,7 @@ With our theme [Roost](https://github.com/bloxent/roost) on both sides, the shop
 - Every message is signed, carries its time and counts once.
 - **The same e-mail address proves nothing.** Somebody who already has an account here connects it themselves, signed in on both sides.
 - Administrators and accounts with a second factor are never signed in by a link.
+- What the shop does with files, databases, backups, schedules, helpers and start values, the panel does itself, with the rights, limits and records of the owner of the server. Only a fixed list of questions is possible, and only for servers bought in the shop.
 - A link that signs somebody in works once and only for seconds.
 - When the shop is silent, nothing is paused and nothing is deleted.
 

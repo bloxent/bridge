@@ -64,7 +64,7 @@ final class Pair
     {
         $secret = self::kept()['secret'] ?? null;
         [$time, $once, $sign] = array_map(fn (string $name): string => (string) $request->header("X-Bridge-$name"), ['Time', 'Once', 'Sign']);
-        if ($secret === null || strlen($request->getContent()) > 200_000 || ! ctype_digit($time) || abs(time() - (int) $time) > 300 || preg_match('/^[0-9a-f]{32}$/D', $once) !== 1) {
+        if ($secret === null || strlen($request->getContent()) > 1_600_000 || ! ctype_digit($time) || abs(time() - (int) $time) > 300 || preg_match('/^[0-9a-f]{32}$/D', $once) !== 1) {
             return false;
         }
 

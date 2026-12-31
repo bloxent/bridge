@@ -23,7 +23,7 @@ use Pterodactyl\Services\Extensions\ExtensionRepository;
 /** What the shop may ask. Nothing here is for a browser, and nothing answers without the signature. */
 final class ShopController
 {
-    private const array WORDS = ['hello', 'choices', 'room', 'make', 'look', 'live', 'power', 'command', 'pause', 'resume', 'size', 'end', 'paid', 'give', 'enter', 'join', 'joined', 'part', 'strays', 'adopt'];
+    private const array WORDS = ['hello', 'choices', 'room', 'make', 'look', 'live', 'power', 'command', 'pause', 'resume', 'size', 'end', 'paid', 'give', 'enter', 'join', 'joined', 'part', 'strays', 'adopt', 'desk'];
 
     public function __invoke(Request $request, string $word): JsonResponse
     {
@@ -138,6 +138,8 @@ final class ShopController
             'id' => $server->id, 'short' => $server->uuidShort, 'name' => $server->name, 'egg' => $server->egg_id,
             'address' => $server->allocation === null ? null : ($server->allocation->ip_alias ?: $server->allocation->ip).':'.$server->allocation->port,
             'size' => ['memory' => $server->memory, 'disk' => $server->disk, 'cpu' => $server->cpu], 'work' => (bool) $server->node->maintenance_mode,
+            // Only a shop that finds this offers the other pages of a server.
+            'most' => ['databases' => (int) $server->database_limit, 'backups' => (int) $server->backup_limit], 'zone' => (string) config('app.timezone'),
         ];
     }
 
@@ -206,6 +208,22 @@ final class ShopController
         Activity::event('server:bridge.command')->subject($server)->property('command', $line)->log();
 
         return [];
+    }
+
+    /** The other pages of a server: files, databases, backups and the rest. @return array<string, mixed> */
+    private function desk(Request $request): array
+    {
+        $given = $request->validate(['what' => ['required', 'string', 'max:40'], 'with' => ['sometimes', 'array'], 'ip' => ['sometimes', 'nullable', 'ip']]);
+
+        $server = $this->awake($request);
+        if ($given['what'] === 'sftp') {
+            // The name of an account is only told to somebody who is known to be its owner.
+            $user = $this->who($request);
+
+            return ['host' => $server->node->fqdn, 'port' => $server->node->daemonSFTP, 'most' => $server->node->upload_size, 'user' => $user?->id === $server->owner_id ? $user->username.'.'.$server->uuidShort : null];
+        }
+
+        return Desk::ask($server, $given['what'], $request->input('with', []), $given['ip'] ?? null);
     }
 
     private function tell(Server $server, callable $do): void

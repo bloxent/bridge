@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- The shop learns the name of the node a server stands on, so that Books can count what each node earns
+
 ## 1.1.0
 
 - The shop can show files, databases, backups, schedules, helpers and start values of a server. The panel answers with its own rights, limits and records, as the owner of the server; only questions from a fixed list are possible

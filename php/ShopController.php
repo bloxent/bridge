@@ -137,7 +137,7 @@ final class ShopController
             },
             'id' => $server->id, 'short' => $server->uuidShort, 'name' => $server->name, 'egg' => $server->egg_id,
             'address' => $server->allocation === null ? null : ($server->allocation->ip_alias ?: $server->allocation->ip).':'.$server->allocation->port,
-            'size' => ['memory' => $server->memory, 'disk' => $server->disk, 'cpu' => $server->cpu], 'work' => (bool) $server->node->maintenance_mode,
+            'size' => ['memory' => $server->memory, 'disk' => $server->disk, 'cpu' => $server->cpu], 'work' => (bool) $server->node->maintenance_mode, 'node' => $server->node->name,
             // Only a shop that finds this offers the other pages of a server.
             'most' => ['databases' => (int) $server->database_limit, 'backups' => (int) $server->backup_limit], 'zone' => (string) config('app.timezone'),
         ];

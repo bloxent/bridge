@@ -1,0 +1,42 @@
+{
+  "id": "bridge",
+  "name": "Bridge",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Your shop with Paymenter and your panel as one: people buy, their server is made, and they are in both with one sign-in.",
+  "provider": "Bridge\\BridgeProvider",
+  "autoload": {
+    "Bridge\\": "php/"
+  },
+  "requires": {
+    "panel": "^2.0",
+    "php": "^8.3",
+    "sdk": "^2.0"
+  },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "bridgex",
+    "screens": [
+      {
+        "id": "admin",
+        "area": "admin",
+        "path": "bridge",
+        "nav": {
+          "label": "Bridge",
+          "icon": "cable",
+          "group": "People",
+          "order": 45
+        }
+      }
+    ]
+  },
+  "keywords": [
+    "paymenter",
+    "billing",
+    "shop",
+    "sign-in"
+  ]
+}

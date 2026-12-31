@@ -1,0 +1,107 @@
+/* Your classes start with bridgex: so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(bridgex);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(bridgex);
+@import '@pterodactyl/sdk/theme.css';
+@source './**/*.{ts,tsx}';
+
+/* The panel writes buttons, labels and titles in capitals. Ours are plain. */
+:is(.bridgex-page, .bridgex-near) :is(h1, h2, h3, p, span, div, label, button) {
+    text-transform: none;
+    letter-spacing: normal;
+}
+:is(.bridgex-page, .bridgex-near) {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--foreground);
+}
+.bridgex-page {
+    --input: var(--background);
+    --input-border: var(--border);
+}
+.bridgex-page > * + *,
+.bridgex-near > * + * {
+    margin-block-start: 16px;
+}
+.bridgex-near {
+    margin-block-end: 16px;
+}
+.bridgex-box {
+    padding: 14px 18px;
+    border: 1px solid var(--box-line, var(--border));
+    border-radius: var(--box, 12px);
+    background: var(--box-fill, var(--card));
+    color: var(--card-foreground, var(--foreground));
+}
+.bridgex-stack > * + * {
+    margin-block-start: 12px;
+}
+.bridgex-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 18px;
+}
+.bridgex-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.bridgex-state {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 9px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.bridgex-dot {
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 4px;
+    background: var(--success, #3fb950);
+}
+.bridgex-dot[data-tone='wait'] {
+    background: var(--warning, #d9a21b);
+}
+.bridgex-dot[data-tone='bad'] {
+    background: var(--destructive, #e5534b);
+}
+.bridgex-dot[data-tone='quiet'] {
+    background: var(--muted-foreground);
+}
+.bridgex-strong {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+/* The panel's own quiet colour is too faint on a card in its stock theme. */
+.bridgex-quiet {
+    font-size: 14px;
+    color: color-mix(in srgb, var(--foreground) 76%, transparent);
+    overflow-wrap: anywhere;
+}
+.bridgex-field {
+    display: grid;
+    gap: 6px;
+}
+.bridgex-list > li {
+    padding-block: 12px;
+}
+.bridgex-list > li + li {
+    border-block-start: 1px solid var(--border);
+}
+.bridgex-end {
+    text-align: end;
+}
+.bridgex-price {
+    margin-inline-start: 10px;
+}
+@media (max-width: 640px) {
+    .bridgex-end {
+        flex-basis: 100%;
+        text-align: start;
+    }
+    .bridgex-end .bridgex-state {
+        justify-content: flex-start;
+    }
+}

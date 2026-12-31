@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- The release has the file for `blx` too, and its page says how to install Bridge with it
+
 ## 1.0.0
 
 - First version: servers are made, paused, changed and deleted from a shop with Paymenter

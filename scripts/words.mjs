@@ -13,6 +13,8 @@ const read = (path) => {
     }
     return words;
 };
+// "about", "about_one", "about_few": forms of one word. The word itself is the form for all other numbers.
+const form = /_(zero|one|two|few|many)$/;
 const names = (text) => (text.match(/:[a-z_]+/gi) ?? []).sort().join();
 const problems = [];
 const base = 'resources/lang';
@@ -26,10 +28,16 @@ for (const group of readdirSync(`${base}/en`)) {
             words = read(`${base}/${language}/${group}`);
         } catch {}
         for (const [key, text] of english) {
+            if (form.test(key)) continue;
             if (!words.get(key)?.trim()) problems.push(`${language}/${group}: ${key} is missing`);
             else if (names(words.get(key)) !== names(text)) problems.push(`${language}/${group}: ${key} has other names in it than English`);
         }
-        for (const key of words.keys()) if (!english.has(key)) problems.push(`${language}/${group}: ${key} is not in English`);
+        const forms = new Intl.PluralRules(language).resolvedOptions().pluralCategories.filter((one) => !['other', 'zero'].includes(one) && !(one === 'many' && ['es', 'fr'].includes(language)));
+        for (const word of words.keys()) {
+            if (!english.has(`${word}_one`) && ![...words.keys()].some((key) => form.test(key) && key.replace(form, '') === word)) continue;
+            for (const one of forms) if (!words.has(`${word}_${one}`)) problems.push(`${language}/${group}: ${word}_${one} is missing`);
+        }
+        for (const key of words.keys()) if (!english.has(key.replace(form, ''))) problems.push(`${language}/${group}: ${key} is not in English`);
         for (const [key, text] of words) if (/[—→]| · /.test(text)) problems.push(`${language}/${group}: ${key} holds a dash, arrow or dot we do not use`);
     }
 }

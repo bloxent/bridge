@@ -19,11 +19,12 @@ use Pterodactyl\Models\Node;
 use Pterodactyl\Models\Server;
 use Pterodactyl\Models\User;
 use Pterodactyl\Services\Extensions\ExtensionRepository;
+use Pterodactyl\Services\Extensions\ExtensionSettings;
 
 /** What the shop may ask. Nothing here is for a browser, and nothing answers without the signature. */
 final class ShopController
 {
-    private const array WORDS = ['hello', 'choices', 'room', 'make', 'look', 'live', 'power', 'command', 'pause', 'resume', 'size', 'end', 'paid', 'give', 'enter', 'join', 'joined', 'part', 'strays', 'adopt', 'desk'];
+    private const array WORDS = ['hello', 'choices', 'room', 'make', 'look', 'live', 'power', 'command', 'pause', 'resume', 'size', 'end', 'paid', 'give', 'enter', 'join', 'joined', 'part', 'strays', 'adopt', 'desk', 'seasons'];
 
     public function __invoke(Request $request, string $word): JsonResponse
     {
@@ -52,6 +53,16 @@ final class ShopController
         Pair::met($given['shop'], (string) $given['name']);
 
         return ['look' => $request->boolean('look') ? $this->design() : null, 'bridge' => app(ExtensionRepository::class)->enabled()->get('bridge')?->version, 'name' => (string) config('app.name'), 'url' => Pair::home()];
+    }
+
+    /** The plans of Seasons, so that shop and panel celebrate the same days. @return array<string, mixed> */
+    private function seasons(): array
+    {
+        if (! class_exists(\Seasons\Plans::class) || ! app(ExtensionRepository::class)->enabled()->has('seasons')) {
+            return ['seasons' => null];
+        }
+
+        return ['seasons' => array_intersect_key(\Seasons\Plans::read(new ExtensionSettings('seasons')), ['half' => 1, 'now' => 1, 'plans' => 1])];
     }
 
     /** One code for everything: a shop with our theme wears the design of the panel, and gets the code of the theme over this line. */

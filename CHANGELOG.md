@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- The shop can take the plans of Seasons, so that shop and panel celebrate the same days
+
 ## 1.1.1
 
 - The shop learns the name of the node a server stands on, so that Books can count what each node earns
